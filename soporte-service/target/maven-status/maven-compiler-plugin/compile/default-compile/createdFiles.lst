@@ -1,0 +1,6 @@
+com\soporte\controller\SoporteController.class
+com\soporte\model\SopHistorial.class
+com\soporte\model\SopTicket.class
+com\soporte\repository\SopTicketRepository.class
+com\soporte\repository\SopHistorialRepository.class
+com\soporte\SoporteServiceApplication.class

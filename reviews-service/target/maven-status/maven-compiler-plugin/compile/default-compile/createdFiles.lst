@@ -1,0 +1,6 @@
+com\reviews\model\ReviewComentario.class
+com\reviews\controller\ReviewController.class
+com\reviews\model\ReviewCalificacion.class
+com\reviews\repository\ReviewCalificacionRepository.class
+com\reviews\repository\ReviewComentarioRepository.class
+com\reviews\ReviewsServiceApplication.class

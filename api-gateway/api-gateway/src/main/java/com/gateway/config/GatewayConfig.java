@@ -23,6 +23,8 @@ public class GatewayConfig {
             .route("microservicio-pagos", r -> r.path("/api/pagos/**").uri("http://localhost:8086"))
             .route("microservicio-envios", r -> r.path("/api/envios/**").uri("http://localhost:8087"))
             .route("microservicio-cupones", r -> r.path("/api/cupones/**").uri("http://localhost:8090"))
+            .route("microservicio-soporte", r -> r.path("/api/soporte/**").uri("http://localhost:8088"))
+            .route("microservicio-reviews", r -> r.path("/api/reviews/**").uri("http://localhost:8091"))
                 
             .route("docs-ordenes", r -> r.path("/micro3/v3/api-docs")
                     .filters(f -> f.rewritePath("/micro3/(?<segment>.*)", "/${segment}"))
@@ -55,6 +57,14 @@ public class GatewayConfig {
             .route("docs-cupones", r -> r.path("/cupones/v3/api-docs") 
                     .filters(f -> f.rewritePath("/cupones/(?<segment>.*)", "/${segment}"))
                     .uri("http://localhost:8090"))
+
+            .route("docs-soporte", r -> r.path("/soporte/v3/api-docs") 
+                    .filters(f -> f.rewritePath("/soporte/(?<segment>.*)", "/${segment}"))
+                    .uri("http://localhost:8088"))
+
+            .route("docs-reviews", r -> r.path("/reviews/v3/api-docs") 
+                    .filters(f -> f.rewritePath("/reviews/(?<segment>.*)", "/${segment}"))
+                    .uri("http://localhost:8091"))
             .build();
     }
 
@@ -101,6 +111,16 @@ public class GatewayConfig {
         cuponesUrl.setName("Microservicio Cupones");
         cuponesUrl.setUrl("/cupones/v3/api-docs");
         urls.add(cuponesUrl);
+
+        SwaggerUiConfigProperties.SwaggerUrl soporteUrl = new SwaggerUiConfigProperties.SwaggerUrl();
+        soporteUrl.setName("Microservicio Soporte");
+        soporteUrl.setUrl("/soporte/v3/api-docs");
+        urls.add(soporteUrl);
+
+        SwaggerUiConfigProperties.SwaggerUrl reviewsUrl = new SwaggerUiConfigProperties.SwaggerUrl();
+        reviewsUrl.setName("Microservicio Reviews");
+        reviewsUrl.setUrl("/reviews/v3/api-docs");
+        urls.add(reviewsUrl);
         
         swaggerUiConfigProperties.setUrls(urls);
         return urls;
