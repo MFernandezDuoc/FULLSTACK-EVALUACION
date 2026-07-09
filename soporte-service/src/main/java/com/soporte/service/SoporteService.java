@@ -1,4 +1,4 @@
-package main.java.com.soporte.service;
+package com.soporte.service;
 
 import com.soporte.model.SopHistorial;
 import com.soporte.model.SopTicket;

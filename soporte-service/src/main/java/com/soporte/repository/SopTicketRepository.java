@@ -1,4 +1,4 @@
-package main.java.com.soporte.repository;
+package com.soporte.repository;
 
 import com.soporte.model.SopTicket;
 import org.springframework.data.jpa.repository.JpaRepository;

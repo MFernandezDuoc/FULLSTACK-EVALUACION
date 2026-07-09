@@ -43,10 +43,14 @@ public class SoporteController {
 
     @PostMapping("/tickets/{ticketId}/historial")
     public ResponseEntity<?> agregarHistorial(@PathVariable Long ticketId, @Valid @RequestBody SopHistorial historial) {
-        return soporteService.addHistorial(ticketId, historial)
-                .map(guardado -> ResponseEntity.status(HttpStatus.CREATED).body(guardado))
-                .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body("{\"error\": \"El ticket no existe.\"}"));
+        java.util.Optional<SopHistorial> resultado = soporteService.addHistorial(ticketId, historial);
+        
+        if (resultado.isPresent()) {
+            return ResponseEntity.status(HttpStatus.CREATED).body(resultado.get());
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("{\"error\": \"El ticket no existe.\"}");
+        }
     }
 
     @GetMapping("/tickets/{ticketId}/historial")
