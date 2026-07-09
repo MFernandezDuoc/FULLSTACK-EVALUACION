@@ -6,9 +6,9 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "productos")
-
+@Table(name = "prod_productos") 
 public class Producto {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -23,5 +23,4 @@ public class Producto {
     @NotNull(message = "La cantidad del producto es obligatoria")
     @Min(value = 0, message = "La cantidad no puede ser negativa")
     private Integer cantidad;
-
 }

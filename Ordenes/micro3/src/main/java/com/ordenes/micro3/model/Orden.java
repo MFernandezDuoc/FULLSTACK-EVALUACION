@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 @Data
 @Entity
-@Table(name = "ordenes")
+@Table(name = "ord_ordenes")
 public class Orden {
 
     @Id
@@ -24,9 +24,4 @@ public class Orden {
     public Orden() {
     }
 
-
-
-
 }
-
-
