@@ -1,67 +1,77 @@
-# Sistema de Microservicios - Gestión de Tienda (Fase 2: API Gateway & Swagger)
+# Sistema de Microservicios - Gestión de Tienda (Fase 2: API Gateway & Swagger UI)
 
 ## Estudiantes
 * Martin Fernandez Urbina
 * Matias Yanac
 * Ignacio González
 
----
-
- Descripción del Proyecto
-Este sistema consiste en una arquitectura de 3 microservicios separados e independientes que gestionan el dominio de una tienda en línea. En esta nueva fase, se ha integrado un **API Gateway** como único punto de entrada para centralizar el flujo de peticiones y se implementó **Swagger UI** para la documentación unificada e interactiva de todo el ecosistema.
-
- Arquitectura de Base de Datos
-Cada microservicio se conecta de forma independiente a su propia base de datos a través de **Laragon / MySQL**:
-* `bd_productos` (Gestionada por `producto-service`)
-* `bd_clientes`
-* `bd_ordenes`
-
-> **Nota de conexión:** Las bases de datos deben crearse previamente en Laragon. Los microservicios están configurados con Hibernate en modo `update` para generar las tablas automáticamente al iniciar el sistema.
+## Descripción del Proyecto
+Este sistema consiste en una arquitectura robusta de **10 microservicios** desacoplados que gestionan el dominio completo de una tienda en línea. Toda la comunicación externa se encuentra centralizada a través de un **API Gateway** (Puerto 8081) como único punto de entrada perimetral. El ecosistema cuenta con documentación viva y unificada mediante **Swagger UI** y un sistema global de captura de excepciones para garantizar la resiliencia del backend.
 
 ---
 
-Listado de Componentes y Puertos
+## 🗄️ Arquitectura de Base de Datos y Mapeo de Tablas
+Para optimizar el rendimiento y la administración en el entorno local (**Laragon / MySQL**), los 10 microservicios se agrupan de forma estratégica en **3 bases de datos principales**. Las tablas se generan automáticamente mediante Hibernate (`ddl-auto=update`):
 
-| Componente / Servicio | Puerto Local | Descripción |
-| :--- | :---: | :--- |
-| **API Gateway** | `8081` | Enrutador perimetral centralizado y unificador de Swagger. |
-| **Producto Service** | `8082` | Gestión del catálogo de productos y stock. |
-| **Clientes Service** | `8083` | Administración y registro de clientes. |
-| **Ordenes Service** | `8084` | Procesamiento e histórico de órdenes de compra. |
+### 1. `bd_clientes_soporte`
+* **`clientes-service`** ➔ Tabla: `cli_clientes`
+* **`soporte-service`** ➔ Tablas: `sop_tickets`, `sop_historial`
+* **`reviews-service`** ➔ Tablas: `rev_comentarios`, `rev_calificaciones`
+
+### 2. `bd_productos_inventario`
+* **`producto-service`** ➔ Tablas: `prod_productos`, `prod_categorias`
+* **`inventario-service`** ➔ Tablas: `inv_stock`, `inv_bodega`
+* **`envios-service`** ➔ Tablas: `env_despachos`, `env_seguimiento`
+* **`proveedores-service`** ➔ Tablas: `prov_proveedores`, `prov_contactos`
+
+### 3. `bd_ventas_transacciones`
+* **`ordenes-service`** ➔ Tabla: `ord_ordenes`
+* **`pagos-service`** ➔ Tablas: `pag_transacciones`, `pag_metodos`
+* **`cupones-service`** ➔ Tablas: `cup_codigos`, `cup_usos` 
 
 ---
 
- Rutas Centralizadas del API Gateway (Producción/Pruebas)
-Para interactuar con el sistema a través de herramientas como Postman, Thunder Client o el Front-end, ya no se le pega a los puertos individuales. **Toda petición debe pasar por el Gateway (`8081`)**:
+## 🗺️ Listado de Componentes, Puertos y Rutas del Gateway
 
-* **Productos:** `http://localhost:8081/api/productos`
-* **Clientes:** `http://localhost:8081/api/clientes`
-* **Órdenes:** `http://localhost:8081/api/ordenes`
+Para interactuar con el sistema a través de Postman, Front-end o Swagger, **todas las peticiones deben dirigirse al puerto del API Gateway (8081)**. El Gateway se encarga del ruteo interno de la siguiente manera:
+
+| Componente / Microservicio | Puerto Interno | Ruta Base en el API Gateway (Puerto 8081) | Estado |
+|----------------------------|----------------|-------------------------------------------|--------|
+| 🌐 **API Gateway** | `8081`         | `http://localhost:8081/`                  | 🔥 **ACTIVO** |
+| 👤 Clientes                | `8083`         | `http://localhost:8081/api/clientes`      | ✅ Listo |
+| 📦 Producto-service        | `8082`         | `http://localhost:8081/api/productos`     | ✅ Listo |
+| 🛒 Órdenes                 | `8084`         | `http://localhost:8081/api/ordenes`       | ✅ Listo |
+| 🏪 Inventario-service      | `8085`         | `http://localhost:8081/api/inventario`    | ✅ Listo |
+| 💳 Pagos-service           | `8086`         | `http://localhost:8081/api/pagos`         | ✅ Listo |
+| 🚀 Envíos-service          | `8087`         | `http://localhost:8081/api/envios`        | ✅ Listo |
+| 🛠️ Soporte-service         | `8080`         | `http://localhost:8081/api/soporte`       | ✅ Listo |
+| ⭐ Reviews-service         | `8070`         | `http://localhost:8081/api/reviews`       | ✅ Listo |
+| 🚚 Proveedores-service     | `8089`         | `http://localhost:8081/api/proveedores`   | ✅ Listo |
+| 🎫 Cupones-service         | `8090`         | `http://localhost:8081/api/cupones`       | ✅ Listo |
 
 ---
 
- Documentación Interactiva Swagger UI
-Para visualizar la documentación técnica y ejecutar pruebas directamente desde el navegador sin necesidad de software externo, ingresar a la consola unificada:
+## 📖 Documentación Interactiva Swagger UI
+Para visualizar los endpoints, esquemas de datos y ejecutar pruebas HTTP directamente desde el navegador, ingresa a la consola centralizada:
 
 👉 **URL de Swagger UI:** [http://localhost:8081/swagger-ui.html](http://localhost:8081/swagger-ui.html)
 
-*(Dentro de la interfaz, usar el menú desplegable "Select a definition" arriba a la derecha para alternar entre la documentación de cada microservicio).*
+*(Usa el menú desplegable "Select a definition" arriba a la derecha de la pantalla para alternar de forma interactiva entre la documentación técnica de cada microservicio).*
 
 ---
 
- Modelos de Datos para Pruebas 
+## 📋 Modelos de Datos para Pruebas Rápidas (JSON)
 
-### 1. Crear un Cliente
-* **POST** `http://localhost:8081/api/clientes`
+### 1. Crear un Cliente (Modelo Plano)
+`POST http://localhost:8081/api/clientes`
 ```json
 {
     "nombre": "Juan",
-    "apellido": "Pérez",
+    "apellidos": "Pérez",
     "rut": "12345678-9",
     "telefono": "+56912345678",
     "email": "juan.perez@email.com"
-}
-
+}33
 2. Crear un Producto
 POST http://localhost:8081/api/productos
 
